@@ -29,15 +29,6 @@ def connect_psycopg():
         user = "postgres",
         password = password
     )
-
-def connect_test_psycopg():
-    return psycopg.connect(
-        host = "localhost",
-        port = 5432,
-        dbname = "inventory_test",
-        user = "postgres",
-        password = password
-    )
     
 @app.get("/items",response_model=list[Item_Response])
 def all_get_items():
