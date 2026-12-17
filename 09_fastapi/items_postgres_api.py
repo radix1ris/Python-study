@@ -1,12 +1,9 @@
 from fastapi import FastAPI,HTTPException
 import psycopg
-from dotenv import load_dotenv
-import os
 from pydantic import BaseModel,Field,ConfigDict
 from psycopg.rows import dict_row
+from db_connection import connect_psycopg
 app = FastAPI()
-load_dotenv()
-password = os.getenv("DB_PASSWORD")
 
 class Item_Model(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
@@ -20,15 +17,6 @@ class Item_Response(BaseModel):
     id:int
     name:str
     stock:int
-
-def connect_psycopg():
-    return psycopg.connect(
-        host = "localhost",
-        port = 5432,
-        dbname = "inventry",
-        user = "postgres",
-        password = password
-    )
     
 @app.get("/items",response_model=list[Item_Response])
 def all_get_items():
