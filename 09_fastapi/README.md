@@ -118,7 +118,7 @@ pytestを使用して、在庫管理APIの動作を確認します。
 ### テスト実行コマンド
 
 ```powershell
-python -m pytest test_items_database.py test_items_validation.py -v
+python -m pytest tests/test_items_database.py tests/test_items_validation.py -v
 ```
 
 
