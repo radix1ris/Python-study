@@ -21,3 +21,10 @@ def put_item_db(item_id,name,stock):
             cursor.execute("UPDATE items SET name = %s,stock = %s WHERE id = %s RETURNING id,name,stock",(name,stock,item_id))
             result = cursor.fetchone()
             return result
+
+def patch_item_db(item_id,stock):
+    with connect_psycopg() as connection:
+        with connection.cursor(row_factory=dict_row) as cursor:
+            cursor.execute("UPDATE items SET stock = %s WHERE id = %s RETURNING id,name,stock",(stock,item_id))
+            result = cursor.fetchone()
+            return result

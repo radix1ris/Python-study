@@ -61,15 +61,12 @@ def put_item(item_model:Item_Model,item_id:int):
 @app.patch("/items/{item_id}",response_model = Item_Response)
 def patch_item(item_id:int,update_model:Update_Model):
     try:
-        with connect_psycopg() as connection:
-            with connection.cursor(row_factory=dict_row) as cursor:
-                cursor.execute("UPDATE items SET stock = %s WHERE id = %s RETURNING id,name,stock",(update_model.stock,item_id))
-                result = cursor.fetchone()
-                if result is None:
-                    raise HTTPException(
-                        status_code = 404,
-                        detail = "商品が見つかりませんでした"
-                    )
+        result = items_repository.patch_item_db(item_id,update_model.stock)
+        if result is None:
+            raise HTTPException(
+                status_code = 404,
+                detail = "商品が見つかりませんでした"
+            )
     except psycopg.Error:
         raise HTTPException(
             status_code = 500,
