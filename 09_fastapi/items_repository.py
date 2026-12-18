@@ -7,3 +7,10 @@ def get_all_items_db():
             cursor.execute("SELECT * FROM items")
             result = cursor.fetchall()
             return result
+
+def post_item_db(name,stock):
+    with connect_psycopg() as connection:
+        with connection.cursor(row_factory=dict_row) as cursor:
+            cursor.execute("INSERT INTO items(name,stock)VALUES(%s,%s)RETURNING id,name,stock",(name,stock))
+            result = cursor.fetchone()
+            return result

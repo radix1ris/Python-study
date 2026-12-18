@@ -34,10 +34,7 @@ def all_get_items():
 @app.post("/items",response_model=Item_Response)
 def post_item(item_model:Item_Model):
     try:
-        with connect_psycopg() as connection:
-            with connection.cursor(row_factory=dict_row) as cursor:
-                cursor.execute("INSERT INTO items(name,stock) VALUES(%s,%s)RETURNING id,name,stock",(item_model.name,item_model.stock))
-                result = cursor.fetchone()
+        result = items_repository.post_item_db(item_model.name,item_model.stock)
     except psycopg.Error:
         raise HTTPException(
             status_code=500,
