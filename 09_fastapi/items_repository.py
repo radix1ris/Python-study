@@ -14,3 +14,10 @@ def post_item_db(name,stock):
             cursor.execute("INSERT INTO items(name,stock)VALUES(%s,%s)RETURNING id,name,stock",(name,stock))
             result = cursor.fetchone()
             return result
+
+def put_item_db(item_id,name,stock):
+    with connect_psycopg() as connection:
+        with connection.cursor(row_factory=dict_row) as cursor:
+            cursor.execute("UPDATE items SET name = %s,stock = %s WHERE id = %s RETURNING id,name,stock",(name,stock,item_id))
+            result = cursor.fetchone()
+            return result
