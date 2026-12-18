@@ -28,3 +28,10 @@ def patch_item_db(item_id,stock):
             cursor.execute("UPDATE items SET stock = %s WHERE id = %s RETURNING id,name,stock",(stock,item_id))
             result = cursor.fetchone()
             return result
+
+def delete_item_db(item_id):
+    with connect_psycopg() as connection:
+        with connection.cursor(row_factory=dict_row) as cursor:
+            cursor.execute("DELETE FROM items WHERE id = %s",(item_id,))
+            result = cursor.rowcount
+            return result

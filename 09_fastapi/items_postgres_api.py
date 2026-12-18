@@ -77,15 +77,12 @@ def patch_item(item_id:int,update_model:Update_Model):
 @app.delete("/items/{item_id}")
 def delete_item(item_id:int):
     try:
-        with connect_psycopg() as connection:
-            with connection.cursor(row_factory=dict_row) as cursor:
-                cursor.execute("DELETE FROM items WHERE id = %s",(item_id,))
-                result = cursor.rowcount
-                if result == 0:
-                    raise HTTPException(
-                        status_code = 404,
-                        detail = "商品が見つかりませんでした"
-                    )
+        result = items_repository.delete_item_db(item_id)
+        if result == 0:
+            raise HTTPException(
+                status_code = 404,
+                detail = "商品が見つかりませんでした"
+            )
     except psycopg.Error:
         raise HTTPException(
             status_code = 500,
