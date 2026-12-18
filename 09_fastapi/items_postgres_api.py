@@ -3,6 +3,8 @@ import psycopg
 from pydantic import BaseModel,Field,ConfigDict
 from psycopg.rows import dict_row
 from db_connection import connect_psycopg
+import items_repository
+
 app = FastAPI()
 
 class Item_Model(BaseModel):
@@ -21,10 +23,7 @@ class Item_Response(BaseModel):
 @app.get("/items",response_model=list[Item_Response])
 def all_get_items():
     try:
-        with connect_psycopg() as connection:
-            with connection.cursor(row_factory=dict_row) as cursor:
-                cursor.execute("SELECT * FROM items")
-                result = cursor.fetchall()
+        result = items_repository.get_all_items_db()
     except psycopg.Error:
         raise HTTPException(
             status_code = 500,

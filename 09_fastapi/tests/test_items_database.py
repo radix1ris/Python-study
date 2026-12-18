@@ -1,4 +1,5 @@
 import items_postgres_api
+import items_repository
 from items_postgres_api import app
 from fastapi.testclient import TestClient
 from dotenv import load_dotenv
@@ -23,6 +24,12 @@ def monkeypatch_connect(monkeypatch):
             "connect_psycopg",
             connect_test_psycopg
         )
+
+    monkeypatch.setattr(
+        items_repository,
+        "connect_psycopg",
+        connect_test_psycopg
+    )
 
 @pytest.fixture
 def created_item_id(monkeypatch_connect):
